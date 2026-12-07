@@ -1,6 +1,12 @@
 import { GoogleGenAI } from "@google/genai";
 
-// Gemini Chat Handler
+// Danh sách model miễn phí sắp xếp theo thứ tự ưu tiên
+const FALLBACK_MODELS = [
+  "gemini-3.8-flash",
+  "gemini-3.5-flash-lite",
+  "gemini-4-hydrogen"
+];
+
 export const handleGeminiChat = async (req, res) => {
   try {
     if (!process.env.GOOGLE_API_KEY) {
@@ -18,13 +24,34 @@ export const handleGeminiChat = async (req, res) => {
     }
 
     const ai = new GoogleGenAI({ apiKey: process.env.GOOGLE_API_KEY });
+    let lastError = null;
 
-    const response = await ai.models.generateContent({
-      model: "gemini-3.8-flash",
-      contents: message
-    });
+    // Thử lần lượt từng model nếu gặp lỗi quá tải (503) hoặc giới hạn tốc độ (429)
+    for (const modelName of FALLBACK_MODELS) {
+      try {
+        const response = await ai.models.generateContent({
+          model: modelName,
+          contents: message
+        });
 
-    return res.json({ reply: response.text });
+        return res.json({
+          reply: response.text,
+          modelUsed: modelName
+        });
+      } catch (err) {
+        lastError = err;
+        const status = err.status || err.httpStatusCode;
+        // Nếu quá tải (503) hoặc hết quota tạm thời (429), thử sang model tiếp theo
+        if (status === 503 || status === 429) {
+          console.warn(`Model ${modelName} busy (${status}), switching to next model...`);
+          continue;
+        }
+        // Các lỗi khác (400, 403...) thì dừng luôn
+        throw err;
+      }
+    }
+
+    throw lastError;
 
   } catch (error) {
     console.error("Gemini API Error:", error);
@@ -34,10 +61,4 @@ export const handleGeminiChat = async (req, res) => {
       status: statusCode
     });
   }
-};
-
-export const checkGeminiApiStatus = (req, res) => {
-  res.json({
-    message: "API Gemini is working! Use POST to chat."
-  });
 };

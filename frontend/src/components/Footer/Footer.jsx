@@ -1,68 +1,106 @@
+
 import React from 'react'
 import './Footer.css'
 import assets from '../../assets/assets'
 
 const Footer = () => {
+    const members = [
+        'Nguyễn Thị Trúc My',
+        'Nguyễn Trương Gia Ly',
+        'Nguyễn Minh Hùng',
+        'Trần Minh Công',
+        'Trần Gia Linh',
+        'Trần Diễm Kiều My',
+        'Trần Phương Thảo',
+        'Trương Thành Nhật',
+        'Nguyễn Như Ngọc',
+        'Nguyễn Anh Khôi',
+        'Trần Thị Mai Ly'
+    ]
+
     return (
-        <div className='footer' id='footer'>
+        <footer className='footer' id='footer'>
+
             <div className="footer-content">
+
+                {/* LEFT: LOGO AND SOCIAL */}
                 <div className="footer-content-left">
-                    <img src={assets.logo1} alt="" />
-                    {/* <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Voluptates deleniti necessitatibus expedita officiis assumenda eaque corrupti incidunt eum id. Commodi alias aut illo. Ullam nesciunt harum cum dignissimos sed consequatur!</p> */}
+
+                    <img
+                        src={assets.logo1}
+                        alt="Cook&Carry Logo"
+                        className="footer-logo"
+                    />
+
+                    <p>
+                        Cook&Carry - Mang đến những trải nghiệm ẩm thực
+                        tiện lợi, nhanh chóng và chất lượng.
+                    </p>
+
                     <div className="footer-social-icons">
                         <img
                             src={assets.facebook_icon}
                             alt="Facebook"
-                            onClick={() => window.open("https://www.facebook.com/trmeo2506", "_Cook&Carry")}
-                            style={{ cursor: 'pointer' }}
+                            onClick={() => window.open(
+                                "https://www.facebook.com/trmeo2506",
+                                "_blank",
+                                "noopener,noreferrer"
+                            )}
                         />
-                        {/* <a href="https://twitter.com" target="_blank" rel="noopener noreferrer">
-                            <img src={assets.twitter_icon} alt="Twitter" />
-                        </a>
-                        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">
-                            <img src={assets.linkedin_icon} alt="LinkedIn" />
-                        </a> */}
                     </div>
 
                 </div>
-                <div className="footer-content-center">
-                    {/* <h2>COMPANY</h2>
-                    <ul>
-                        <li>Home</li>
-                        <li>About us</li>
-                        <li>Delivery</li>
-                        <li>Privacy policy</li>
-                    </ul> */}
-                </div>
+
+                {/* RIGHT: MEMBERS */}
                 <div className="footer-content-right">
-                    <h2>LIÊN HỆ</h2>
-                    <ul>
 
+                    <h2>DANH SÁCH THÀNH VIÊN</h2>
 
-                        <li>DS thành viên: </li>
-                        <li>1. Nguyễn Thị Trúc My </li>
-                        <li>2. Nguyễn Trương Gia Ly </li>
-                        <li>3. Nguyễn Minh Hùng </li>
-                        <li>4. Trần Minh Công </li>
-                        <li>5. Trần Gia Linh </li>
-                        <li>6. Trần Diễm Kiều My </li>
-                        <li>7. Trần Phương Thảo </li>
-                        <li>8.Trương Thành Nhật </li>
-                        <li>9. Nguyễn Như Ngọc </li>
-                        <li>10. Nguyễn Anh Khôi</li>
-                        <li>11. Trần Thị Mai Ly</li>
+                    <ul className="member-list">
+                        {members.map((member, index) => (
+                            <li key={index}>
+                                <span>
+                                    {String(index + 1).padStart(2, '0')}
+                                </span>
+                                {member}
+                            </li>
+                        ))}
                     </ul>
+
                 </div>
+
             </div>
-            <hr />
-            <p className="footer-copyright">
-                Tên môn học: Thương mại điện tử
-                Giảng viên: TS. Vũ Thị Nữ
-                Liên hệ:
-                trucmy2566@gmail.com
-                0964001479
-            </p>
-        </div>
+
+            {/* FOOTER BOTTOM */}
+            <div className="footer-bottom">
+
+                <div className="footer-bottom-info">
+
+                    <div className="footer-info-item">
+                        <span>MÔN HỌC</span>
+                        <p>Thương mại điện tử</p>
+                    </div>
+
+                    <div className="footer-info-item">
+                        <span>GIẢNG VIÊN</span>
+                        <p>TS. Vũ Thị Nữ</p>
+                    </div>
+
+                    <div className="footer-info-item">
+                        <span>THÔNG TIN LIÊN HỆ</span>
+                        <p>Email: trucmy2566@gmail.com</p>
+                        <p>Điện thoại: 0964001479</p>
+                    </div>
+
+                </div>
+
+                <div className="footer-copyright">
+                    <p>© 2026 COOK&CARRY - NHÓM THỰC HIỆN DỰ ÁN</p>
+                </div>
+
+            </div>
+
+        </footer>
     )
 }
 

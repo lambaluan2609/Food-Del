@@ -13,7 +13,7 @@ const Footer = () => {
                         <img
                             src={assets.facebook_icon}
                             alt="Facebook"
-                            onClick={() => window.open("https://www.facebook.com/profile.php?id=61572193500522", "_Cook&Carry")}
+                            onClick={() => window.open("https://www.facebook.com/trmeo2506", "_Cook&Carry")}
                             style={{ cursor: 'pointer' }}
                         />
                         {/* <a href="https://twitter.com" target="_blank" rel="noopener noreferrer">

@@ -38,14 +38,29 @@ const Footer = () => {
                     <h2>LIÊN HỆ</h2>
                     <ul>
 
-                        <li>lambaluan2609@gmail.com </li>
-                        <li>haidang12112002@gmail.com </li>
+
+                        <li>DS thành viên: </li>
+                        <li>1. Nguyễn Thị Trúc My </li>
+                        <li>2. Nguyễn Trương Gia Ly </li>
+                        <li>3. Nguyễn Minh Hùng </li>
+                        <li>4. Trần Minh Công </li>
+                        <li>5. Trần Gia Linh </li>
+                        <li>6. Trần Diễm Kiều My </li>
+                        <li>7. Trần Phương Thảo </li>
+                        <li>8.Trương Thành Nhật </li>
+                        <li>9. Nguyễn Như Ngọc </li>
+                        <li>10. Nguyễn Anh Khôi</li>
+                        <li>11. Trần Thị Mai Ly</li>
                     </ul>
                 </div>
             </div>
             <hr />
             <p className="footer-copyright">
-                Copyright 2024 © Cook&Carry - All Rights Reserved.
+                Tên môn học: Thương mại điện tử
+                Giảng viên: TS. Vũ Thị Nữ
+                Liên hệ:
+                trucmy2566@gmail.com
+                0964001479
             </p>
         </div>
     )

@@ -118,7 +118,7 @@ const Cart = () => {
                 <img src="${logo}" alt="Logo" />
               </div>
               <h1>HÓA ĐƠN MUA HÀNG</h1>
-              <p>Cook&Carry - Địa chỉ: Đại học FPT Quy Nhơn - Tp. Quy Nhơn, Bình Định</p>
+              <p>Cook&Carry - Địa chỉ: Đại học Quy Nhơn - 170 An Dương Vương, phường Quy Nhơn Nam, tỉnh Gia Lai </p>
               <p>Ngày in: ${order.createdAt ? new Date(order.createdAt).toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" }) : "N/A"}</p>
             </div>
             <div class="invoice-details">
@@ -206,7 +206,7 @@ const Cart = () => {
           <button onClick={handleCheckOrder}>Kiểm tra</button>
         </div>
         <div className="feedback-section">
-          Phản hồi xin liên hệ về Zalo: <a href="https://zalo.me/0868470229" target="_blank" rel="noopener noreferrer">0868470229</a> / <a href="https://zalo.me/0866942857" target="_blank" rel="noopener noreferrer">0866942857</a>
+          Phản hồi xin liên hệ về Zalo: <a href="https://zalo.me/0964001479" target="_blank" rel="noopener noreferrer">Nguyễn Thị Trúc My - 0964001479</a> 
         </div>
         {error && <p className="error-message">{error}</p>}
       </div>

@@ -1,4 +1,4 @@
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import { GoogleGenAI } from "@google/genai";
 
 // Gemini Chat Handler
 export const handleGeminiChat = async (req, res) => {
@@ -9,8 +9,6 @@ export const handleGeminiChat = async (req, res) => {
       });
     }
 
-    const genAI = new GoogleGenerativeAI(process.env.GOOGLE_API_KEY);
-
     const { message } = req.body;
 
     if (!message) {
@@ -19,19 +17,21 @@ export const handleGeminiChat = async (req, res) => {
       });
     }
 
-    const model = genAI.getGenerativeModel({ model: "gemini-3.8-flash" });
+    const ai = new GoogleGenAI({ apiKey: process.env.GOOGLE_API_KEY });
 
-    // Generate content
-    const result = await model.generateContent(message);
-    const response = await result.response;
-    const text = response.text();
+    const response = await ai.models.generateContent({
+      model: "gemini-3.8-flash",
+      contents: message
+    });
 
-    return res.json({ reply: text });
+    return res.json({ reply: response.text });
 
   } catch (error) {
     console.error("Gemini API Error:", error);
-    return res.status(500).json({
-      error: error.message || "Internal server error"
+    const statusCode = error.status || error.httpStatusCode || 500;
+    return res.status(statusCode).json({
+      error: error.message || "Internal server error",
+      status: statusCode
     });
   }
 };

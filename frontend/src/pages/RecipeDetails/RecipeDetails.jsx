@@ -255,9 +255,6 @@ const RecipeDetails = () => {
                 <p className="author-text">
                     Công thức bởi <span>{recipe.author}</span>
                 </p>
-                <p className="create-date">
-                    Ngày đăng: {new Date(recipe.createdAt).toLocaleDateString('vi-VN')}
-                </p>
             </div>
         </div>
     )
